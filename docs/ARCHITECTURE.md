@@ -2,7 +2,7 @@
 
 | Status | Version | Requirements Version |
 |---|---|---|
-| Accepted | 0.1.0 | [0.9.0](REQUIREMENTS.md) |
+| Accepted | 0.2.0 | [0.9.0](REQUIREMENTS.md) |
 
 This document describes how the System meets its [requirements](REQUIREMENTS.md). It is written for Maintainers and Customization Authors. Capitalized terms are defined in the [requirements terminology](REQUIREMENTS.md#terminology).
 
@@ -79,14 +79,18 @@ The published package name is `copier-ProjectScaffolding`. It was unused on PyPI
 ```text
 src/copier_projectscaffolding/content/options/forge/github/
   option.yml                    Manifest
-  files/                        Copied to the same relative path in the Generated Project
-    .github/workflows/validation.yml
+  files/                        Created at the same relative path, without `.jinja`
+    .github/workflows/validation.yml.jinja
   extensions/                   One directory per Extension Point used
     setup.forge/
       10-create-repository.html
 ```
 
 All files under `files/` and `extensions/` are Jinja templates and receive the same variables. Because these files contain Forge syntax such as `${{ }}`, the composer renders them with different delimiters from Jinja's defaults: `[[ value ]]`, `[% statement %]`, and `[# comment #]`.
+
+Paths under `files/` are rendered in the same way, so a directory can be named after the Project.
+
+Every file under `files/`, including those in Shared Content, has the suffix `.jinja`, which the composer removes. A file without it is an error. The suffix prevents files intended for a Generated Project, such as `.gitignore`, `pyproject.toml`, and tests, from affecting this repository. In particular, AutoGitSemVer ignores changes to files beside a nested `AutoGitSemVer.yaml`, so without the suffix, changes to the Python sample code would never be released.
 
 ### Manifest
 
@@ -213,6 +217,8 @@ sequenceDiagram
 
 Copier is an implementation detail. Running `copier copy` or `copier update` directly on this repository is not supported, because it skips the Command's checks and does not supply Plugin versions.
 
+The Command normally uses the tag of this repository that matches its own version. Two options, `--source` and `--ref`, select another repository or local checkout and a commit in it. They are for developing the System and are omitted from `--help`. An unreleased Command, whose version is `0.0.0`, has no matching tag and requires `--source`.
+
 Options cannot add questions. Names an Option needs, such as a Python package name, are derived from the answers above.
 
 ## Update
@@ -266,7 +272,7 @@ validation:
     - { name: Version, when: { scm: [git] }, run: uvx --from AutoGitSemVer python -m AutoGitSemVer.scripts.UpdatePythonVersion pyproject.toml src }
     - { name: Build,  run: uv build }
 release:
-  published: <command>          # Reports whether the generated version is already published
+  published: <command>          # Prints whether the generated version is already published
   tokens:                       # Short-lived identity tokens the steps need
     - { variable: SIGSTORE_ID_TOKEN, audience: sigstore }
     - { variable: PYPI_ID_TOKEN,     audience: pypi }
@@ -305,7 +311,7 @@ additional_dependencies:
   - ../LICENSE                  # Only if a license was chosen
 ```
 
-Comparing with the registry instead of with the previous push means that a failed Release is not lost: the next push publishes it, whatever that push changes. The `published` command must distinguish "not published" from "could not find out"; the latter fails the Release.
+Comparing with the registry instead of with the previous push means that a failed Release is not lost: the next push publishes it, whatever that push changes. The `published` command prints `true` or `false`. Any other output, or a failing exit code, means "could not find out" and fails the Release. The exit code alone is not used for the answer, because an unhandled error in a Python program also exits with 1.
 
 Two consequences affect the Setup Guide:
 
