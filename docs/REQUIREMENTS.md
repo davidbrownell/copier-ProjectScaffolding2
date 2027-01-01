@@ -2,7 +2,7 @@
 
 | Status | Version |
 |---|---|
-| Accepted | 0.1.0 |
+| Accepted | 0.9.0 |
 
 Setting up a new programming [Project](#term-project) to a professional standard requires knowledge of its [SCM](#term-scm), its [Forge](#term-forge), its [Language](#term-language), and the tools that support them. The [System](#term-system) creates that initial setup for a chosen [Combination](#term-combination) of the three and explains the steps that remain. Content common to many Combinations is defined once, and support for new SCMs, Forges, and Languages can be added as they emerge.
 
@@ -15,7 +15,7 @@ Each term is defined before any definition that uses it.
 | <a id="term-forge"></a>Forge | A service that hosts [SCM](#term-scm) repositories and supports collaboration on them, such as GitHub or GitLab. |
 | <a id="term-language"></a>Language | A programming language, such as Python. |
 | <a id="term-project"></a>Project | A body of files developed together, tracked by one SCM, hosted on at most one [Forge](#term-forge), and written in at most one [Language](#term-language). |
-| <a id="term-community-document"></a>Community Document | A document that tells people how to use, contribute to, or get help with a [Project](#term-project): the README, code of conduct, contribution policy, security policy, issue templates, or change proposal template. |
+| <a id="term-community-document"></a>Community Document | A document that tells people how to use, contribute to, or get help with a [Project](#term-project): the README, development instructions, code of conduct, contribution policy, security policy, issue templates, or change proposal template. |
 | <a id="term-option"></a>Option | A supported choice of SCM, Forge, or Language. "None" is an Option for Forge and Language, but not for SCM. |
 | <a id="term-combination"></a>Combination | One SCM [Option](#term-option), one Forge Option, and one Language Option. |
 | <a id="term-valid-combination"></a>Valid Combination | A [Combination](#term-combination) whose Options can all be used together in one Project. |
@@ -28,8 +28,8 @@ Each term is defined before any definition that uses it.
 | <a id="term-generation"></a>Generation | The act of the System creating Scaffolding for one [Valid Combination](#term-valid-combination). |
 | <a id="term-generated-project"></a>Generated Project | A Project whose Scaffolding was created by [Generation](#term-generation). |
 | <a id="term-update"></a>Update | The act of applying changes made to the System's Scaffolding since Generation, or since the last Update, to a [Generated Project](#term-generated-project). |
-| <a id="term-development-tool"></a>Development Tool | Software used to format, lint, test, measure the code coverage of, manage the dependencies of, or sign the published files of a Project. |
-| <a id="term-validation"></a>Validation | The automated checking of a proposed change to a Project, performed on its Forge. |
+| <a id="term-development-tool"></a>Development Tool | Software used to format, lint, check the types of, test, measure the code coverage of, manage the dependencies of, generate the version of, or sign the published files of a Project. |
+| <a id="term-validation"></a>Validation | The automated checking of a proposed or accepted change to a Project, performed on its Forge. |
 | <a id="term-release"></a>Release | The automated publication of a version of a Project, performed on its Forge. |
 | <a id="term-manual-step"></a>Manual Step | An action a person must perform after Generation to finish setting up a Generated Project. |
 | <a id="term-setup-guide"></a>Setup Guide | The instructions, supplied with a Generated Project, that explain its [Manual Steps](#term-manual-step). |
@@ -48,7 +48,7 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 |---|---|---|---|
 | <a id="g-001"></a>G-001 | P0 | As a [Developer](#persona-developer), I want to generate [Scaffolding](#term-scaffolding), in an initialized [SCM](#term-scm) repository, for my chosen SCM, [Forge](#term-forge), and [Language](#term-language) so that I can start a [Project](#term-project) without assembling its setup myself. | For every [Valid Combination](#term-valid-combination), [Generation](#term-generation) completes without errors and the [Generated Project](#term-generated-project) is in a repository of the chosen SCM. |
 | <a id="g-002"></a>G-002 | P0 | As a Developer, I want to be prevented from choosing [Options](#term-option) that do not work together so that I do not start with an unusable Project. | Generation creates no files for any [Combination](#term-combination) that is not a Valid Combination. |
-| <a id="g-003"></a>G-003 | P0 | As a Developer, I want a Generated Project with working sample code and configured [Development Tools](#term-development-tool) so that I can begin from a known good state. | For every Valid Combination that includes Python, the formatting, linting, and test checks pass on an unedited Generated Project. |
+| <a id="g-003"></a>G-003 | P0 | As a Developer, I want a Generated Project with working sample code and configured [Development Tools](#term-development-tool) so that I can begin from a known good state. | For every Valid Combination that includes Python, the formatting, linting, type, and test checks pass on an unedited Generated Project. |
 | <a id="g-004"></a>G-004 | P0 | As a Developer, I want [Community Documents](#term-community-document) and my chosen license so that others know how to use, contribute to, and report security issues in my Project. | Every Generated Project contains every Community Document and the chosen license, if any. None describes an Option that was not chosen. |
 | <a id="g-005"></a>G-005 | P0 | As a Developer, I want a [Setup Guide](#term-setup-guide) that assumes no knowledge of my chosen Options so that I can finish the setup without outside research. | A Developer new to the chosen Options goes from starting Generation to a passing local test within 15 minutes, using only the Setup Guide. |
 | <a id="g-006"></a>G-006 | P0 | As a Developer, I want [Validation](#term-validation), and [Release](#term-release) where there is a Language, configured for my Forge so that changes are checked and versions are published consistently. | After only the [Manual Steps](#term-manual-step) are completed, Validation succeeds for every Valid Combination with a Forge other than "none", including those with no Language. Release also succeeds for those with a Language. |
@@ -58,7 +58,7 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 | <a id="g-010"></a>G-010 | P0 | As a [Maintainer](#persona-maintainer), I want every Valid Combination tested before a change to the System is accepted so that no Combination breaks unnoticed. | No change is accepted unless tests on Linux, macOS, and Windows confirm that every Valid Combination of the Options included in the System, including those with no Language, generates the expected files and content. |
 | <a id="g-011"></a>G-011 | P1 | As a Customization Author, I want instructions for adding an Option so that I can contribute without learning the whole System. | The instructions cover adding an SCM, a Forge, and a Language, both in the System and through a Plugin, and list every Extension Point. |
 | <a id="g-012"></a>G-012 | P1 | As a Maintainer, I want the reason for each Development Tool choice recorded so that I can tell when a choice is out of date. | Every Development Tool in the Scaffolding has a recorded rationale. |
-| <a id="g-013"></a>G-013 | P1 | As a Developer, I want an accessible Setup Guide so that I can use it with assistive technology. | A Setup Guide presented as a web page meets [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA. |
+| <a id="g-013"></a>G-013 | P1 | As a Developer, I want an accessible Setup Guide so that I can use it with assistive technology. | The Setup Guide meets [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA. |
 | <a id="g-014"></a>G-014 | P2 | As a Developer, I want to run Generation on an existing repository so that Projects not created by the System can benefit from it. | Generation on an existing repository adds the Scaffolding without overwriting any existing file unless the Developer approves it. |
 
 ## Constraints
@@ -68,6 +68,8 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 | <a id="c-002"></a>C-002 | [Generated Projects](#term-generated-project) that use Python must use [uv](https://docs.astral.sh/uv/) to manage dependencies, and to build and publish packages during [Validation](#term-validation) and [Release](#term-release). |
 | <a id="c-003"></a>C-003 | The System must run on Linux, macOS, and Windows. |
 | <a id="c-004"></a>C-004 | The System must be distributed under the MIT license. |
+| <a id="c-005"></a>C-005 | Generated Projects that use Python must use [ty](https://docs.astral.sh/ty/) for static type checking. |
+| <a id="c-006"></a>C-006 | Generated Projects that use Python and git must use [AutoGitSemVer](https://github.com/davidbrownell/AutoGitSemVer) to generate the package version from commits. |
 
 ## Non-Goals
 | Id | Non-Goal |
@@ -82,6 +84,7 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 | <a id="ng-008"></a>NG-008 | The System will not ask [Developers](#persona-developer) to choose between [Development Tools](#term-development-tool). |
 | <a id="ng-009"></a>NG-009 | The System will not guarantee that [Generation](#term-generation) or Update works without a network connection. |
 | <a id="ng-010"></a>NG-010 | The System's own tests will not cover Plugins that [Customization Authors](#persona-customization-author) distribute. Customization Authors are responsible for testing them. |
+| <a id="ng-011"></a>NG-011 | The first release will not support self-managed GitHub, such as GitHub Enterprise Server. The GitHub Option supports only github.com. |
 
 ## Requirements
 ### Choosing Options
@@ -101,6 +104,7 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 | <a id="r-008"></a>R-008 | The System shall stop Generation before creating any file when the destination is in a repository of an SCM other than the one chosen. | [G-002](#g-002) | The message names both SCMs, and the destination is unchanged. |
 | <a id="r-009"></a>R-009 | The System shall exclude content that is specific to an [Option](#term-option) that was not chosen. | [G-001](#g-001), [G-004](#g-004) | No [Generated Project](#term-generated-project) contains files, instructions, or links specific to an unchosen Option. |
 | <a id="r-010"></a>R-010 | The System shall obtain the Developer's approval before overwriting an existing file during Generation. | [G-014](#g-014) | With an existing README at the destination, declining approval leaves it unchanged, and the remaining [Scaffolding](#term-scaffolding) is still created. |
+| <a id="r-032"></a>R-032 | The System shall use `\n` line endings in every file it creates or changes, whichever operating system it runs on, except in files that would not work with them. | [G-001](#g-001), [G-007](#g-007) | For every Valid Combination, Generation and [Update](#term-update) on Linux, macOS, and Windows produce no `\r\n` line endings, other than in files on a recorded list of exceptions that gives the reason for each. |
 
 ### Project Content
 | Id | Requirement | Goals | Acceptance Criteria |
@@ -108,12 +112,13 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 | <a id="r-011"></a>R-011 | The [System](#term-system) shall include every [Community Document](#term-community-document) in every [Generated Project](#term-generated-project), whichever [Forge](#term-forge) [Option](#term-option) is chosen. | [G-004](#g-004) | All exist for each [Valid Combination](#term-valid-combination) and contain the relevant [Project](#term-project) details. GitHub and GitLab each recognize the issue and change proposal templates when a person opens one. |
 | <a id="r-012"></a>R-012 | The System shall include the full text of the chosen license in the Generated Project. | [G-004](#g-004) | The text matches the published license. If none was chosen, there is no license file, and no document claims a license. |
 | <a id="r-013"></a>R-013 | The System shall include a sample source file and a test of it in every Generated Project that has a [Language](#term-language). | [G-003](#g-003) | The test passes on an unedited Generated Project, and fails if the sample's behavior is changed. |
-| <a id="r-014"></a>R-014 | The System shall configure [Development Tools](#term-development-tool) for formatting, linting, testing, code coverage, dependency management, and artifact signing in every Generated Project that has a Language. | [G-003](#g-003), [G-006](#g-006) | On an unedited Generated Project, the formatting, linting, and test checks pass, and the tests report a coverage percentage. Any minimum percentage is set by the Language's [Customization](#term-customization). |
+| <a id="r-014"></a>R-014 | The System shall configure [Development Tools](#term-development-tool) for formatting, linting, testing, code coverage, dependency management, and artifact signing in every Generated Project that has a Language, for static type checking where the Language supports it, and for version generation where the Language and SCM support it. | [G-003](#g-003), [G-006](#g-006) | On an unedited Generated Project, the formatting, linting, type, and test checks pass, and the tests report a coverage percentage. Any minimum percentage is set by the Language's [Customization](#term-customization). |
+| <a id="r-033"></a>R-033 | The System shall provide development instructions, in a file named `DEVELOPMENT`, in every Generated Project. The file's extension, location, and format shall follow the standards of the chosen Forge. | [G-003](#g-003), [G-004](#g-004) | The file exists for every Valid Combination, including those with no Language. GitHub and GitLab each display it as a formatted document. With no Forge, it is `DEVELOPMENT.md` at the root. It explains how to obtain the Project and, where they apply, how to run each formatting, linting, type, test, and build check and how to publish a version. |
 
 ### Setup Guide
 | Id | Requirement | Goals | Acceptance Criteria |
 |---|---|---|---|
-| <a id="r-015"></a>R-015 | The [System](#term-system) shall include a [Setup Guide](#term-setup-guide) in every [Generated Project](#term-generated-project) that lists, in order, every [Manual Step](#term-manual-step) for its [Valid Combination](#term-valid-combination). | [G-005](#g-005) | Completing only the listed steps results in a first commit and, where there is a [Forge](#term-forge), working [Validation](#term-validation). |
+| <a id="r-015"></a>R-015 | The [System](#term-system) shall include a [Setup Guide](#term-setup-guide), as an HTML file, in every [Generated Project](#term-generated-project) that lists, in order, every [Manual Step](#term-manual-step) for its [Valid Combination](#term-valid-combination). | [G-005](#g-005) | The file opens in a web browser without a network connection or any other file. Completing only the listed steps results in a first commit and, where there is a [Forge](#term-forge), working [Validation](#term-validation). |
 | <a id="r-016"></a>R-016 | The Setup Guide shall state the purpose, the exact action, and the expected result of each Manual Step. | [G-005](#g-005) | All three are present for every step, and every term specific to an [SCM](#term-scm), Forge, or [Language](#term-language) is explained or linked to its official documentation. |
 | <a id="r-017"></a>R-017 | The Setup Guide shall state where to store each secret that Validation or [Release](#term-release) needs. | [G-005](#g-005), [G-008](#g-008) | Every secret used by Validation or Release has a Manual Step naming its storage location on the Forge. |
 
@@ -122,8 +127,8 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 |---|---|---|---|
 | <a id="r-018"></a>R-018 | The [System](#term-system) shall configure [Validation](#term-validation) to run on every proposed change in each [Generated Project](#term-generated-project) whose [Forge](#term-forge) is not "none". | [G-006](#g-006) | Opening a proposed change on GitHub and on GitLab starts Validation, and its result appears on the change. |
 | <a id="r-019"></a>R-019 | Validation shall fail when a [Community Document](#term-community-document) contains a broken internal link or unfilled placeholder text. | [G-006](#g-006) | Adding either one causes failure, including in [Projects](#term-project) with no [Language](#term-language). An unedited Project passes after the [Manual Steps](#term-manual-step) are completed. |
-| <a id="r-020"></a>R-020 | Validation shall fail when a formatting, linting, test, or package build step fails in a Project that has a Language. | [G-006](#g-006) | Introducing each of the four faults separately causes failure. |
-| <a id="r-021"></a>R-021 | The System shall configure [Release](#term-release) to publish a signed package in each Generated Project that has a Language and a Forge other than "none". | [G-006](#g-006) | Following the release instructions supplied with the Generated Project publishes a version whose signature can be verified using the Project's documentation. If Validation fails for that version, nothing is published. |
+| <a id="r-020"></a>R-020 | Validation shall fail when a formatting, linting, type checking, test, or package build step fails in a Project that has a Language. | [G-006](#g-006) | Introducing each fault separately causes failure. Type checking applies only where the Language supports it. |
+| <a id="r-021"></a>R-021 | The System shall configure [Release](#term-release) to publish a signed package after each push to the main branch that changes the package and for which Validation succeeds, in each Generated Project that has a Language and a Forge other than "none". | [G-006](#g-006) | A push to the main branch that changes a file affecting the package publishes a new version with no further action, and its signature can be verified using the Project's documentation. A push that changes only other files, such as tests or the contribution policy, publishes nothing. If Validation fails, nothing is published. A proposed change never publishes anything. |
 
 ### Update
 | Id | Requirement | Goals | Acceptance Criteria |
@@ -149,7 +154,7 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 | <a id="nfr-001"></a>NFR-001 | The [System](#term-system) shall not request a secret during [Generation](#term-generation) or [Update](#term-update). | [G-008](#g-008) | No prompt asks for a password, token, or private key. |
 | <a id="nfr-002"></a>NFR-002 | The System shall not write a secret to a [Generated Project](#term-generated-project). | [G-008](#g-008) | A secret scan of every [Valid Combination](#term-valid-combination) finds none. |
 | <a id="nfr-003"></a>NFR-003 | The System shall enable a [Developer](#persona-developer) new to the chosen [Options](#term-option) to go from starting Generation to a passing local test within 15 minutes. | [G-005](#g-005) | At least four of five such Developers succeed with a Python [Project](#term-project), using only the [Setup Guide](#term-setup-guide). The time includes installing [Development Tools](#term-development-tool). |
-| <a id="nfr-004"></a>NFR-004 | The Setup Guide shall meet WCAG 2.2 AA when it is presented as a web page. | [G-013](#g-013) | An automated check and a manual review against WCAG 2.2 AA find no failures. |
+| <a id="nfr-004"></a>NFR-004 | The Setup Guide shall meet WCAG 2.2 AA. | [G-013](#g-013) | An automated check and a manual review against WCAG 2.2 AA find no failures. |
 | <a id="nfr-005"></a>NFR-005 | The System shall be tested for every Valid Combination of its included Options on Linux, macOS, and Windows before a change to it is accepted. | [G-010](#g-010) | Tests compare generated files and content with expected results. A change with any failing or missing result cannot be accepted. |
 
 ## References
@@ -157,6 +162,8 @@ P0 is must have, P1 is should have, and P2 is nice to have.
 - [Copier: updating a project](https://copier.readthedocs.io/en/stable/updating/)
 - [Copier source: update checks](https://github.com/copier-org/copier/blob/master/copier/_main.py) (rejects projects not tracked by git)
 - [uv documentation](https://docs.astral.sh/uv/)
+- [ty documentation](https://docs.astral.sh/ty/)
+- [AutoGitSemVer documentation](https://github.com/davidbrownell/AutoGitSemVer)
 - [GitHub: community profiles for public repositories](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories) (basis for the [Community Documents](#term-community-document))
 - [Open Source Initiative: top open source licenses in 2025](https://opensource.org/blog/top-open-source-licenses-in-2025) (basis for the license choices, with the Boost license added)
 - [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)
