@@ -1,4 +1,4 @@
-# copier-ProjectScaffolding2
+# copier-ProjectScaffolding
 
 | Status | Version |
 |---|---|

@@ -10,7 +10,7 @@ generated:
 sources:
   - id: requirements
     resource: ../REQUIREMENTS.md
-    title: copier-ProjectScaffolding2 requirements
+    title: copier-ProjectScaffolding requirements
 ---
 
 # Summary
@@ -39,4 +39,4 @@ Notable decisions:
 - Forge changes, such as creating a repository or storing secrets, are left to a setup guide. This keeps secrets out of generation.
 - Validation is required even when a project has no language, because its documents still need to be checked.
 
-[^requirements]: copier-ProjectScaffolding2 requirements
+[^requirements]: copier-ProjectScaffolding requirements
