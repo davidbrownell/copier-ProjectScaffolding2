@@ -1,4 +1,4 @@
-# copier-ProjectScaffolding2 Implementation Plan
+# copier-ProjectScaffolding Implementation Plan
 
 | Status | Architecture Version | Requirements Version |
 |---|---|---|
@@ -9,7 +9,7 @@ This plan divides the [architecture](ARCHITECTURE.md) into 21 pull requests (PRs
 ## Approach
 
 - **Every PR leaves `main` working.** All tests pass on Linux, macOS, and Windows, and every Option that is offered is usable. An Option does not appear until its PR adds it.
-- **Nothing is published until PR 21.** The first published version makes the directory format, composer functions, variable names, and answers file [permanent](ARCHITECTURE.md#compatibility-obligations). Until then, they can change freely.
+- **Nothing is published until PR 21.** Versions are tagged from PR 2, but a tag alone is not a release. The first published version makes the directory format, composer functions, variable names, and answers file [permanent](ARCHITECTURE.md#compatibility-obligations). Until then, they can change freely.
 - **Generation works from PR 5.** Later PRs add to a working command, so each can be reviewed by generating a Project.
 - **Tests arrive with the behavior they check.** Each PR also adds stored copies for its new output. Review the source first; the stored copies show its effect.
 
@@ -17,8 +17,8 @@ This plan divides the [architecture](ARCHITECTURE.md) into 21 pull requests (PRs
 
 | PR | Title | Depends on | Size | Valid Combinations | Status |
 |---|---|---|---|---|---|
-| [1](#pr-1-amend-the-architecture) | Amend the architecture | - | S | 0 | Done ([#3](https://github.com/davidbrownell/copier-ProjectScaffolding2/pull/3)) |
-| [2](#pr-2-package-and-tests-for-each-change) | Package, and tests for each change | - | M | 0 | - |
+| [1](#pr-1-amend-the-architecture) | Amend the architecture | - | S | 0 | Done ([#3](https://github.com/davidbrownell/copier-ProjectScaffolding/pull/3)) |
+| [2](#pr-2-package-and-tests-for-each-change) | Package, and tests for each change | - | M | 0 | Done |
 | [3](#pr-3-option-manifests) | Option manifests | 1, 2 | M | 0 | - |
 | [4](#pr-4-composer) | Composer | 3 | M | 0 | - |
 | [5](#pr-5-first-generation) | First Generation | 4 | M | 1 | - |
@@ -66,7 +66,7 @@ A prototype using Copier 9.19.3 confirmed the central design: the root stub, Opt
 |---|---|
 | This repository can be both the template and a Generated Project. In a test, it adopted its own template from a commit, and an Update to a later commit applied a template change and kept a local edit, without any tags. | Dogfooding can begin before the first version. |
 | A nested `AutoGitSemVer.yaml` hides the files beside it from the System's own version. In a test, a change to sample code next to such a file left the version at `0.1.1`; after renaming the nested file, the same change produced `0.1.2`. As designed, changes to the Python sample code would never be released. | PR 1 changes the directory format. |
-| The command requests the tag that matches its own version, but no tag exists before PR 21. | PR 1 defines a way to use a local checkout. |
+| The command requests the tag that matches its own version, but a command that is not built from a tag has no matching version. | PR 1 defines a way to use a local checkout. |
 | Copier calls `files()` three times for each rendering. | The composer must reuse its result (PR 5). |
 | A Developer's git settings can break tests. Creating tags failed on a computer configured to sign them. | Tests use their own git configuration (PR 5). |
 | The `uv` 0.14.0 program contains GitLab identity token names, although its documentation does not mention GitLab. This suggests that `uv publish` supports Trusted Publishing there, but does not prove it. | PR 19 begins by testing it. |
@@ -92,6 +92,7 @@ Changes only documentation: the architecture, and this plan. It comes first beca
 - `src/copier_projectscaffolding/` with a command that supports `--version` and `--help`, installed under both names.
 - Ruff, ty, pytest, and coverage configuration.
 - A GitHub workflow that runs every check on the three operating systems, and one final job that fails if any result is missing or unsuccessful.
+- A job that runs after the final job succeeds on `main`. It calculates the version with AutoGitSemVer and creates the tag `v<version>` if it does not exist. `src/AutoGitSemVer.yaml` lists the files outside `src/` that affect the version.
 
 **Done when:** the workflow passes, and a deliberate failure on one operating system fails the final job.
 
@@ -122,7 +123,7 @@ This PR also has no dependency on Copier.
 
 The first version that produces a Project: git, no Forge, no Language.
 
-- Root `copier.yml`, its counterpart under `src/`, and `template/`.
+- Root `copier.yml`, its counterpart under `src/`, and `template/`. The root file is added to `src/AutoGitSemVer.yaml`, because it affects the package.
 - The Jinja extension that connects the composer to Copier.
 - `new`, with the three Option questions, the Project name, `--source`, and `--ref`.
 - The git, no Forge, and no Language Options, with a minimal README and `.gitattributes`.
@@ -203,7 +204,7 @@ Applies the merged template to this repository, with git, GitHub, and Python. Se
 
 - Add the generated files and `.copier-answers.yml`. Replace the configuration written by hand in PR 2 where the generated equivalent serves.
 - Keep the tests on three operating systems, which a generated Project does not have. The generated pipeline calls the workflow from PR 2, and one final job still depends on everything.
-- Add the root `copier.yml` to the generated `src/AutoGitSemVer.yaml`, because it affects the package.
+- Keep the root `copier.yml` in the generated `src/AutoGitSemVer.yaml`.
 - Remove the sample code and, once its steps are complete, `SETUP.html`.
 
 Anything else that has to be edited by hand is probably a fault in the template. Correct it there, in a separate PR, unless it is specific to this repository.
@@ -290,7 +291,7 @@ Writing this before the first version gives a final review of the directory form
 
 ### PR 21: Release the System
 
-- The Release jobs: calculate the version, create the tag, build, generate a Project from that tag using the built package, sign, and publish.
+- The Release jobs, which extend the tagging job from PR 2: calculate the version, create the tag, build, generate a Project from that tag using the built package, sign, and publish.
 - Removal of the local edit that disables the Release job. The steps specific to this repository are added to the generated pipeline.
 - Complete README instructions for `new` and `update`.
 
@@ -311,7 +312,7 @@ Made on 2027-01-01.
 | Decision | Reason |
 |---|---|
 | The amendments in PR 1 are accepted. | The first corrects a fault; the others fill gaps. |
-| This repository keeps the name `copier-ProjectScaffolding2`. The published package is still named `copier-ProjectScaffolding`. | The repository's address is recorded in every Generated Project and read by every Update, so it should not change after the first version. |
+| This repository and the published package are both named `copier-ProjectScaffolding`. | The repository's address is recorded in every Generated Project and read by every Update, so it should not change after the first version. |
 | The first version waits for GitLab. | GitLab is the only included check that the Language contract is neutral, and the contract becomes permanent once published. |
 
 ## Requirements Coverage

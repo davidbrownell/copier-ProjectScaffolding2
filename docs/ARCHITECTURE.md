@@ -1,4 +1,4 @@
-# copier-ProjectScaffolding2 Architecture
+# copier-ProjectScaffolding Architecture
 
 | Status | Version | Requirements Version |
 |---|---|---|

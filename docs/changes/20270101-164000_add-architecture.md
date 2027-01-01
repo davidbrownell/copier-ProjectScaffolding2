@@ -10,10 +10,10 @@ generated:
 sources:
   - id: architecture
     resource: ../ARCHITECTURE.md
-    title: copier-ProjectScaffolding2 architecture
+    title: copier-ProjectScaffolding architecture
   - id: requirements
     resource: ../REQUIREMENTS.md
-    title: copier-ProjectScaffolding2 requirements
+    title: copier-ProjectScaffolding requirements
 ---
 
 # Summary
@@ -52,5 +52,5 @@ Notable decisions:
 - Generated git projects include `.gitattributes`, because a file saved with `\r\n` caused a whole-file conflict when an update was tested without it.
 - AutoGitSemVer decides both the version and whether to release, so a single list of files controls both. Comparing with the package registry means a failed release is published by the next push.
 
-[^architecture]: copier-ProjectScaffolding2 architecture
-[^requirements]: copier-ProjectScaffolding2 requirements
+[^architecture]: copier-ProjectScaffolding architecture
+[^requirements]: copier-ProjectScaffolding requirements

@@ -10,10 +10,10 @@ generated:
 sources:
   - id: architecture
     resource: ../ARCHITECTURE.md
-    title: copier-ProjectScaffolding2 architecture
+    title: copier-ProjectScaffolding architecture
   - id: plan
     resource: ../IMPLEMENTATION_PLAN.md
-    title: copier-ProjectScaffolding2 implementation plan
+    title: copier-ProjectScaffolding implementation plan
 ---
 
 # Summary
@@ -47,5 +47,5 @@ Notable decisions:
 - Python and GitHub are implemented before the other options because this repository uses them and can then adopt the template early.
 - The first version waits for GitLab, the only included check that the contract between languages and forges is neutral.
 
-[^architecture]: copier-ProjectScaffolding2 architecture
-[^plan]: copier-ProjectScaffolding2 implementation plan
+[^architecture]: copier-ProjectScaffolding architecture
+[^plan]: copier-ProjectScaffolding implementation plan
